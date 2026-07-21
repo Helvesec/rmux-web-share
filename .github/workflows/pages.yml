@@ -141,18 +141,24 @@ jobs:
         with:
           artifact-ids: ${{ needs.build.outputs.artifact_id }}
           merge-multiple: true
-          path: ${{ runner.temp }}/rmux-web-share-release
+          path: ${{ github.workspace }}/release-bundle
+      - name: Verify deployment bundle layout
+        run: |
+          set -euo pipefail
+          test -f release-bundle/package-lock.json
+          test -f release-bundle/package.json
+          test -f release-bundle/dist/index.html
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: ${{ runner.temp }}/rmux-web-share-release/package-lock.json
+          cache-dependency-path: release-bundle/package-lock.json
       - name: Install the locked deployment client
-        working-directory: ${{ runner.temp }}/rmux-web-share-release
+        working-directory: release-bundle
         run: npm ci
       - name: Deploy to Cloudflare Pages
         id: deploy
-        working-directory: ${{ runner.temp }}/rmux-web-share-release
+        working-directory: release-bundle
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
