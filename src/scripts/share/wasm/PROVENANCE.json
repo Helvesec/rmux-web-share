@@ -1,25 +1,29 @@
 {
+  "artifact": "rmux-web-crypto WASM production bundle",
+  "artifacts": {
+    "README.md": "sha256:4459e32a50ea920c25ea1bc35cd8c5d6c106c11e25c55f11c86e404e3b0d79ed",
+    "package.json": "sha256:c1ca409895e60f1812ef2ac895e3962ec7df237966265c13d6de569f92395602",
+    "rmux_web_crypto_wasm.d.ts": "sha256:9a77d949c84737b32208e2df0bde2923a5703159ee731d051b9a8921ed9e1085",
+    "rmux_web_crypto_wasm.js": "sha256:ee961372d759c18c318c655fdf078e20380840ac8ce265cf161f5f4566e203cc",
+    "rmux_web_crypto_wasm_bg.wasm": "sha256:f8c435f943ab1818c1c6a3d2795c2a4c860460661894fb481673322aa5f6feca",
+    "rmux_web_crypto_wasm_bg.wasm.d.ts": "sha256:e981858e32ae57aa2a1cbda52f375a6caebb844f40e06a5ec7db302baab60c55"
+  },
+  "build_command": "RUSTUP_TOOLCHAIN=1.94.1 RUSTFLAGS='--remap-path-prefix=<worktree>=/rmux-source --remap-path-prefix=<cargo-home>=/cargo --remap-path-prefix=<rustup-home>=/rustup' scripts/build-web-crypto-wasm.sh wasm",
   "schema_version": 1,
-  "artifact": "rmux-web-crypto WASM (production, X25519 + ML-KEM-768 hybrid, ClientSession only)",
   "source": {
-    "repository": "https://github.com/Helvesec/rmux",
     "crate": "crates/rmux-web-crypto",
-    "feature_set": ["wasm"],
-    "source_commit": "b2f80522bae2927e22d81e5c902b727623f934d0",
-    "source_commit_note": "Source commit used for this build."
+    "feature_set": [
+      "wasm"
+    ],
+    "repository": "https://github.com/Helvesec/rmux",
+    "source_commit": "fb827cd7adf206995bab274aeafc58ddd09ac5b5"
   },
   "toolchain": {
     "rustc": "1.94.1",
-    "rustc_note": "Rust toolchain used with remapped source paths to reproduce this artifact.",
+    "target": "web",
     "wasm_bindgen": "0.2.123",
-    "wasm_bindgen_note": "wasm-pack 0.13.1 uses this wasm-bindgen version.",
     "wasm_opt": false,
-    "target": "web"
+    "wasm_pack": "0.13.1"
   },
-  "build_command": "RUSTUP_TOOLCHAIN=1.94.1 RUSTFLAGS='--remap-path-prefix=<worktree>=/rmux-source --remap-path-prefix=<cargo-home>=/cargo --remap-path-prefix=<rustup-home>=/rustup' wasm-pack build crates/rmux-web-crypto --release --target web --out-name rmux_web_crypto_wasm -- --locked --no-default-features --features wasm",
-  "verification": "The provenance gate checks these hashes. The source-to-binary gate rebuilds from source_commit and requires byte-for-byte equality.",
-  "artifacts": {
-    "rmux_web_crypto_wasm_bg.wasm": "sha256:28ba67c175e71e1cb61d108a57dadb103ad4311f1e6787154dedba4d23bfa245",
-    "rmux_web_crypto_wasm.js": "sha256:ee961372d759c18c318c655fdf078e20380840ac8ce265cf161f5f4566e203cc"
-  }
+  "version": "0.9.1"
 }
