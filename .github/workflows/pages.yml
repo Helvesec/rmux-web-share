@@ -115,6 +115,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run test:cloudflare-policy
       - run: npm run build
       - id: upload
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -124,6 +125,7 @@ jobs:
             dist
             package.json
             package-lock.json
+            scripts/enforce-cloudflare-project-policy.mjs
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
@@ -147,6 +149,7 @@ jobs:
           root="$RUNNER_TEMP/release-bundle"
           test -f "$root/package-lock.json"
           test -f "$root/package.json"
+          test -f "$root/scripts/enforce-cloudflare-project-policy.mjs"
           test -f "$root/dist/index.html"
           test -f "$root/dist/.well-known/rmux-web-share.json"
           test -f "$root/dist/checksums.txt"
@@ -171,6 +174,7 @@ jobs:
           set -euo pipefail
           test -f release-bundle/package-lock.json
           test -f release-bundle/package.json
+          test -f release-bundle/scripts/enforce-cloudflare-project-policy.mjs
           test -f release-bundle/dist/index.html
           test -f release-bundle/dist/.well-known/rmux-web-share.json
           test -f release-bundle/dist/checksums.txt
@@ -182,6 +186,13 @@ jobs:
       - name: Install the locked deployment client
         working-directory: release-bundle
         run: npm ci
+      - name: Enforce a single production deployment writer
+        working-directory: release-bundle
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: rmux-web-share
+        run: node scripts/enforce-cloudflare-project-policy.mjs
       - name: Deploy to Cloudflare Pages
         id: deploy
         working-directory: release-bundle

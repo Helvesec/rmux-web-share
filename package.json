@@ -7,6 +7,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "build": "node scripts/verify-wasm-provenance.mjs && astro build && node scripts/inject-integrity.mjs && node scripts/write-build-provenance.mjs && npm run share:budget",
     "preview": "astro preview --host 127.0.0.1",
+    "test:cloudflare-policy": "node --test tests/cloudflare-project-policy.test.mjs",
     "test:e2e": "playwright test",
     "share:budget": "node scripts/check-share-bundle-budget.mjs",
     "verify:wasm-source": "node scripts/verify-wasm-from-source.mjs"
