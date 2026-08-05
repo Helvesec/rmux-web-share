@@ -124,13 +124,37 @@ jobs:
             dist
             package.json
             package-lock.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
+
+  verify-deployment-bundle:
+    name: Verify deployable bundle
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/release-bundle
+      - name: Verify deployment bundle layout
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/release-bundle"
+          test -f "$root/package-lock.json"
+          test -f "$root/package.json"
+          test -f "$root/dist/index.html"
+          test -f "$root/dist/.well-known/rmux-web-share.json"
+          test -f "$root/dist/checksums.txt"
 
   deploy:
     name: Deploy static frontend
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, verify-deployment-bundle]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release-web-share
@@ -148,6 +172,8 @@ jobs:
           test -f release-bundle/package-lock.json
           test -f release-bundle/package.json
           test -f release-bundle/dist/index.html
+          test -f release-bundle/dist/.well-known/rmux-web-share.json
+          test -f release-bundle/dist/checksums.txt
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
