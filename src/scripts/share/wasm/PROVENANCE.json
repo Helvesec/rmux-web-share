@@ -2,10 +2,10 @@
   "artifact": "rmux-web-crypto WASM production bundle",
   "artifacts": {
     "README.md": "sha256:4459e32a50ea920c25ea1bc35cd8c5d6c106c11e25c55f11c86e404e3b0d79ed",
-    "package.json": "sha256:07250d62e4a6edc2fcd9daaf441408d25ec8822132b78bcbed7ff8aca298edff",
+    "package.json": "sha256:21574c15576c95e3b6b6e2674c92c568d7ad1a8fc0ad4c316b0cb73d7254ed4c",
     "rmux_web_crypto_wasm.d.ts": "sha256:9a77d949c84737b32208e2df0bde2923a5703159ee731d051b9a8921ed9e1085",
     "rmux_web_crypto_wasm.js": "sha256:ee961372d759c18c318c655fdf078e20380840ac8ce265cf161f5f4566e203cc",
-    "rmux_web_crypto_wasm_bg.wasm": "sha256:da693d5b95e361da9870689457c6892d11770508e2f5c2a5079bd9000b131bba",
+    "rmux_web_crypto_wasm_bg.wasm": "sha256:c9d0dd549ab65903a8eff51885e05211c92cfff1339537cc7e493c9dcca1e6ea",
     "rmux_web_crypto_wasm_bg.wasm.d.ts": "sha256:e981858e32ae57aa2a1cbda52f375a6caebb844f40e06a5ec7db302baab60c55"
   },
   "build_command": "RUSTUP_TOOLCHAIN=1.94.1 RUSTFLAGS='--remap-path-prefix=<worktree>=/rmux-source --remap-path-prefix=<cargo-home>=/cargo --remap-path-prefix=<rustup-home>=/rustup' scripts/build-web-crypto-wasm.sh wasm",
@@ -16,7 +16,7 @@
       "wasm"
     ],
     "repository": "https://github.com/Helvesec/rmux",
-    "source_commit": "dfd68c774ca0f4212139a21d37d09c90f75f8bd7"
+    "source_commit": "d9f8563c07478319ed595c56cbe4cbeba1d483a7"
   },
   "toolchain": {
     "rustc": "1.94.1",
@@ -25,5 +25,5 @@
     "wasm_opt": false,
     "wasm_pack": "0.13.1"
   },
-  "version": "0.10.0"
+  "version": "0.11.0"
 }
